@@ -1,0 +1,122 @@
+/* Alle fargene på siden og i tegningen styres herfra. */
+:root{
+  color-scheme:light;
+  /* Rødfargen er målt fra logoen */
+  --flate:#9f3623; --pa-flate:#fff; --flate-skygge:#7c2415;
+  --aksent:#f7e3db; --lys-aksent:#fcf3ef; --knapp:#fff; --pa-knapp:#8a2818;
+  --tittelfarge:#9f3623; --nummer:#9f3623; --spis:#2c1812; --finn:#9f3623;
+  --stengt:#fff; --apent:#a4e89a;
+  --bord:#3b211a; --bord-mork:#1d0e0a; --bord-lys:#62402f; --skive:#4e2e23; --bord-skygge:#160a07;
+  --blekk:#231815; --hvit:#fff;
+  --porselen:#9f3623; --porselen-mork:#7c2415; --porselen-lys:#d98571;
+  --kant:max(5vw,18px);
+  --tittel:Tinos,"Times New Roman",Times,serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--hvit);color:var(--blekk);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2{font-family:var(--tittel);font-weight:400;line-height:1.06;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,56px)}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--nummer);outline-offset:3px}
+[hidden]{display:none!important}
+.skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hopp-lenke{position:absolute;left:-999px;z-index:9;background:var(--hvit);padding:12px}
+.hopp-lenke:focus{left:8px;top:8px}
+.utkast{background:var(--blekk);color:var(--hvit);padding:8px var(--kant);font-size:14px}
+
+.knapp{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:8px;background:var(--knapp);color:var(--pa-knapp);font-weight:700;text-decoration:none}
+.knapp:hover{filter:brightness(.9)}
+.knapp.lys{background:var(--hvit);color:var(--blekk)}
+.knapp.gul{background:var(--aksent);color:var(--blekk)}
+.knapper{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Topp */
+.topp{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:28px;padding:10px var(--kant);background:var(--flate);color:var(--pa-flate)}
+/* Logoen satt i tekst. Bytt til originalfil (SVG) når vi har den. */
+.merke{display:flex;align-items:stretch;gap:5px;margin-right:auto;text-decoration:none;font-family:var(--tittel);line-height:1;white-space:nowrap}
+.merke .c{display:grid;place-items:center;width:30px;border-bottom:9px solid var(--hvit);background:var(--hvit);color:var(--flate);font-size:30px;box-shadow:inset 0 -2px 0 var(--flate)}
+.merke .navn{font-size:29px;letter-spacing:.03em}
+.merke small{display:block;font-size:13px;letter-spacing:.035em;padding-top:2px}
+.tegn{font:400 clamp(64px,7.4vw,108px)/1 "Ma Shan Zheng","KaiTi",serif;letter-spacing:.04em}
+.topp nav{display:flex;gap:24px}
+.topp nav a,.ring{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none;white-space:nowrap}
+.topp nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.ring{font-weight:700;background:var(--knapp);color:var(--pa-knapp);padding:0 16px;border-radius:8px}
+
+/* Hero: bordet er større enn flaten og beskjæres med vilje */
+.hero{position:relative;color:var(--pa-flate);background:var(--flate);overflow:hidden;min-height:min(680px,calc(100svh - 100px));display:flex;align-items:center;padding:40px var(--kant)}
+.hero-tekst{position:relative;width:42%;max-width:600px;display:grid;gap:22px}
+h1{font-size:clamp(34px,3.7vw,58px)}
+.hero-tekst>p:not(.tegn){max-width:30em;font-size:18px}
+.hero-tekst p a[href^="tel"]{white-space:nowrap}
+.status{font-weight:700}
+.status::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:9px;background:var(--stengt)}
+.status.apen::before{background:var(--apent)}
+.bord{position:absolute;right:-6vw;top:50%;width:min(58vw,900px);transform:translateY(-50%)}
+.bord text{font:400 30px var(--tittel);fill:var(--blekk)}
+.bord a:hover .skilt{fill:#fff}
+
+.hero .knapp.lys{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+
+/* Meny */
+.meny{padding:72px var(--kant);max-width:1560px;margin:auto}
+.meny-topp{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center}
+.meny-topp .knapp{margin-left:auto;background:var(--tittelfarge);color:var(--hvit)}
+.hopp{display:flex;flex-wrap:wrap;gap:0 22px;margin:18px 0 6px}
+.hopp a{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--nummer);text-underline-offset:4px}
+.gruppe{padding-top:38px}
+.gruppe h3{font:400 34px/1.1 var(--tittel);color:var(--tittelfarge);padding-bottom:10px}
+.gruppe ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.rett{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:0 14px;padding:14px 0;border-top:1px solid #e3d9d2}
+.rett:target{background:var(--lys-aksent);box-shadow:0 0 0 8px var(--lys-aksent)}
+.nr{font:400 28px/1 var(--tittel);color:var(--nummer)}
+.nr:empty{display:none}
+.nr:empty+div{grid-column:1/3}
+.rett h4{font-size:18px;line-height:1.35}
+.kin{font-weight:400;font-size:16px;color:#7b5c53;margin-left:4px}
+.rett p{font-size:16px;color:#5d423c;max-width:56ch}
+.rett .all{font-size:14px;color:#6f5048}
+.sterk{font-style:normal;font-size:14px;color:var(--tittelfarge);margin-left:4px;white-space:nowrap}
+.pris{font-weight:700;font-size:18px;white-space:nowrap}
+.allergi{margin-top:40px;padding-top:16px;border-top:2px solid var(--blekk);max-width:80ch}
+
+/* Spis her */
+.spis{background:var(--spis);color:var(--hvit);padding:76px var(--kant)}
+.spis>div{max-width:1404px;margin:auto}
+.spis-topp{display:grid;gap:14px}
+.menyer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-top:40px}
+.menyer h3{font-size:20px}
+.menyer article>p:last-child{max-width:36ch}
+.stor{font:400 60px/1.1 var(--tittel);color:var(--aksent);padding-bottom:12px}
+.menyer li{padding:7px 0}
+.spis :focus-visible,.finn :focus-visible{outline-color:var(--aksent)}
+
+/* Finn oss */
+.finn{background:var(--finn);color:var(--hvit);padding:76px var(--kant);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px 7vw}
+.finn>div{display:grid;gap:20px;align-content:start}
+.finn table{border-collapse:collapse;width:100%}
+.finn caption{text-align:left;font-size:20px;font-weight:700;padding-bottom:10px}
+.finn th,.finn td{padding:9px 0;border-top:1px solid color-mix(in srgb,#fff 35%,var(--finn));text-align:left;font-weight:500}
+.finn td{text-align:right}
+.finn .i-dag>*{font-weight:700;color:var(--aksent)}
+footer{background:var(--blekk);color:var(--hvit);padding:24px var(--kant);display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;font-size:15px}
+
+@media(max-width:900px){.gruppe ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+  .topp nav{display:none}
+  .hero{display:block;min-height:0;padding:30px var(--kant) 0}
+  .hero-tekst{width:auto}
+  .bord{position:static;display:block;transform:none;width:116vw;margin:26px calc(var(--kant)*-1 - 8vw) -42vw;max-width:none}
+  .meny,.spis,.finn{padding-block:52px}
+  .meny-topp .knapp{display:none}
+  .hopp{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--kant)*-1);padding-inline:var(--kant)}
+  .hopp a{flex:none}
+  .rett{grid-template-columns:46px minmax(0,1fr) auto;gap:0 10px}
+  .nr{font-size:24px;line-height:1.1}
+  .menyer,.finn{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
